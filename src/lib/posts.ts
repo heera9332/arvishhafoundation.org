@@ -169,7 +169,7 @@ export function formatPostToProjectItem(post: Post): ProjectItem {
   const mediaUrl =
     typeof post.image === "object" && post.image && "url" in post.image
       ? (post.image.url as string)
-      : post.imageUrl || "/images/placeholder.jpg";
+      : post.imageUrl || "/images/placeholder.png";
 
   const categoryTitle =
     typeof post.category === "object" && post.category && "title" in post.category
@@ -199,7 +199,7 @@ export function formatPostToArticleItem(post: Post): ArticleItem {
   const mediaUrl =
     typeof post.image === "object" && post.image && "url" in post.image
       ? (post.image.url as string)
-      : post.imageUrl || "/images/placeholder.jpg";
+      : post.imageUrl || "/images/placeholder.png";
 
   const categoryTitle =
     typeof post.category === "object" && post.category && "title" in post.category
