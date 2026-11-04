@@ -188,7 +188,7 @@ export function Footer({ data = defaultFooterData }: FooterProps) {
             <div className="rounded-2xl bg-gradient-to-r from-[#03452c] to-[#023420] p-6 sm:p-8 border border-emerald-800/80 my-8 shadow-xl transition-shadow hover:shadow-2xl hover:shadow-emerald-950/40">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
-                  <div className="relative h-14 w-14 rounded-2xl bg-white p-1.5 shadow-md shrink-0 transition-transform duration-300 hover:scale-105">
+                  <div className="relative h-14 w-14 rounded-2xl bg-white p-1.5 shadow-md shrink-0 transition-transform duration-300 hover:scale-105 overflow-hidden">
                     <Image
                       src={branding.logoUrl || "/images/logo.png"}
                       alt={branding.siteTitle || "Arvishha Foundation"}
