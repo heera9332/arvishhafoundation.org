@@ -36,4 +36,7 @@ export interface SiteSettingsData {
   socialLinks: SocialLinkItem[];
   footerCopyright?: string;
   maintenanceMode: boolean;
+  customCss?: string;
+  customHeadJs?: string;
+  customJs?: string;
 }

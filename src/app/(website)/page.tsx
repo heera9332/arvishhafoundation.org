@@ -6,6 +6,7 @@ import { RenderBlocks } from "@/blocks/RenderBlocks";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/seo";
 import { getSiteSettings } from "@/global/site-settings";
 import { getSEOSettings } from "@/global/seo-settings";
+import { CustomCss, CustomScripts } from "@/components/common/CustomCode";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [page, settings, seoSettings] = await Promise.all([
@@ -66,6 +67,12 @@ export default async function DynamicHomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {page.customCss && (
+        <CustomCss css={page.customCss} id="page-custom-css" />
+      )}
+      {page.customJs && (
+        <CustomScripts bodyJs={page.customJs} idPrefix="page-home" />
+      )}
       <RenderBlocks blocks={page.layout} />
     </>
   );

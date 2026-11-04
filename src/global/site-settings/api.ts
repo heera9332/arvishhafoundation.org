@@ -23,6 +23,9 @@ interface RawSiteSettingsDoc {
   }> | null;
   footerCopyright?: string | null;
   maintenanceMode?: boolean | null;
+  customCss?: string | null;
+  customHeadJs?: string | null;
+  customJs?: string | null;
 }
 
 function formatSiteSettings(raw?: RawSiteSettingsDoc | null): SiteSettingsData {
@@ -74,6 +77,9 @@ function formatSiteSettings(raw?: RawSiteSettingsDoc | null): SiteSettingsData {
     socialLinks,
     footerCopyright: raw.footerCopyright || defaultSiteSettingsData.footerCopyright,
     maintenanceMode: Boolean(raw.maintenanceMode),
+    customCss: typeof raw.customCss === "string" ? raw.customCss : defaultSiteSettingsData.customCss,
+    customHeadJs: typeof raw.customHeadJs === "string" ? raw.customHeadJs : defaultSiteSettingsData.customHeadJs,
+    customJs: typeof raw.customJs === "string" ? raw.customJs : defaultSiteSettingsData.customJs,
   };
 }
 

@@ -272,6 +272,14 @@ export interface Page {
     description?: string | null;
   };
   /**
+   * Custom CSS rules applied specifically to this page. Automatically wrapped in a <style> tag. (Do not include <style> tags).
+   */
+  customCss?: string | null;
+  /**
+   * Custom JavaScript code executed specifically when viewing this page.
+   */
+  customJs?: string | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -1551,6 +1559,8 @@ export interface PagesSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
+  customCss?: T;
+  customJs?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -2697,7 +2707,7 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * Manage global website branding, logos, contact info, social links, and maintenance mode.
+ * Manage global website branding, logos, contact info, social links, maintenance mode, and custom CSS & JS.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -2712,6 +2722,7 @@ export interface SiteSetting {
   homePage?: (string | null) | Page;
   logo?: (string | null) | Media;
   favicon?: (string | null) | Media;
+  maintenanceMode?: boolean | null;
   contactEmail?: string | null;
   phone?: string | null;
   address?: string | null;
@@ -2723,7 +2734,18 @@ export interface SiteSetting {
       }[]
     | null;
   footerCopyright?: string | null;
-  maintenanceMode?: boolean | null;
+  /**
+   * Custom CSS rules to apply globally across the website. Injected inside a <style> tag in the document <head>. (Do not include <style> tags).
+   */
+  customCss?: string | null;
+  /**
+   * Custom JavaScript code or external script tags (<script src='...'>) injected into the document <head> (e.g. Google Analytics, Meta Pixel, Tag Manager).
+   */
+  customHeadJs?: string | null;
+  /**
+   * Custom JavaScript code executed on the frontend after page load (e.g. interactive scripts, chat widgets, DOM behaviors).
+   */
+  customJs?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2985,6 +3007,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   homePage?: T;
   logo?: T;
   favicon?: T;
+  maintenanceMode?: T;
   contactEmail?: T;
   phone?: T;
   address?: T;
@@ -2996,7 +3019,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   footerCopyright?: T;
-  maintenanceMode?: T;
+  customCss?: T;
+  customHeadJs?: T;
+  customJs?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

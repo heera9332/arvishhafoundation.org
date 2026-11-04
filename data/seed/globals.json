@@ -380,6 +380,9 @@
     ],
     "footerCopyright": "© 2026 Arvishha Foundation. All Rights Reserved.",
     "maintenanceMode": false,
+    "customCss": "",
+    "customHeadJs": "",
+    "customJs": "",
     "__v": 0,
     "favicon": "6acb9471a0e2c80af74ff664",
     "logo": "6acb9471a0e2c80af74ff664"

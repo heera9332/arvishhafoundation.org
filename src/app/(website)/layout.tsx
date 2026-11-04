@@ -9,6 +9,7 @@ import { getSiteSettings } from "@/global/site-settings";
 import { getSEOSettings } from "@/global/seo-settings";
 import { constructMetadata } from "@/lib/seo";
 import { MaintenanceSync } from "@/components/common/MaintenanceSync";
+import { CustomCss, CustomScripts } from "@/components/common/CustomCode";
 import { BYPASS_COOKIE_NAME } from "@/proxy";
 import MaintenancePage from "@/app/(website)/maintenance/page";
 
@@ -56,12 +57,18 @@ export default async function RootLayout({
         <html lang="en" className={`${inter.variable} ${lora.variable} h-full`}>
           <head>
             <link rel="icon" href={settings.faviconUrl || "/images/logo.png"} />
+            <CustomCss css={settings.customCss} id="global-custom-css" />
           </head>
           <body className="min-h-full flex flex-col font-sans antialiased text-slate-900 bg-[#021b11]">
             <Suspense fallback={null}>
               <MaintenanceSync />
             </Suspense>
             <MaintenancePage />
+            <CustomScripts
+              headJs={settings.customHeadJs}
+              bodyJs={settings.customJs}
+              idPrefix="global"
+            />
           </body>
         </html>
       );
@@ -72,6 +79,7 @@ export default async function RootLayout({
     <html lang="en" className={`${inter.variable} ${lora.variable} h-full scroll-smooth`}>
       <head>
         <link rel="icon" href={settings.faviconUrl || "/images/logo.png"} />
+        <CustomCss css={settings.customCss} id="global-custom-css" />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased text-slate-900 bg-white selection:bg-[#03452c] selection:text-white">
         <Suspense fallback={null}>
@@ -80,6 +88,11 @@ export default async function RootLayout({
         <Header />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <CustomScripts
+          headJs={settings.customHeadJs}
+          bodyJs={settings.customJs}
+          idPrefix="global"
+        />
       </body>
     </html>
   );

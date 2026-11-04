@@ -37,4 +37,7 @@ export const defaultSiteSettingsData: SiteSettingsData = {
   ],
   footerCopyright: `© ${new Date().getFullYear()} Arvishha Foundation. All Rights Reserved.`,
   maintenanceMode: false,
+  customCss: "",
+  customHeadJs: "",
+  customJs: "",
 };

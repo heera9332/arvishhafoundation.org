@@ -6,6 +6,7 @@ import { RenderBlocks } from "@/blocks/RenderBlocks";
 import { constructMetadata, generateBreadcrumbSchema } from "@/lib/seo";
 import { getSiteSettings } from "@/global/site-settings";
 import { getSEOSettings } from "@/global/seo-settings";
+import { CustomCss, CustomScripts } from "@/components/common/CustomCode";
 
 interface PageProps {
   params: Promise<{
@@ -96,6 +97,18 @@ export default async function DynamicSlugPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      {page.customCss && (
+        <CustomCss
+          css={page.customCss}
+          id={`page-custom-css-${page.id || slug}`}
+        />
+      )}
+      {page.customJs && (
+        <CustomScripts
+          bodyJs={page.customJs}
+          idPrefix={`page-${slug}`}
+        />
+      )}
       <RenderBlocks blocks={page.layout} />
     </>
   );

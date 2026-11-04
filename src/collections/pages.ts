@@ -151,6 +151,32 @@ export const Pages: CollectionConfig = {
             }),
           ],
         },
+        {
+          label: "Custom Code",
+          description: "Page-specific custom CSS styles and JavaScript code.",
+          fields: [
+            {
+              name: "customCss",
+              label: "Page Custom CSS",
+              type: "code",
+              admin: {
+                language: "css",
+                description:
+                  "Custom CSS rules applied specifically to this page. Automatically wrapped in a <style> tag. (Do not include <style> tags).",
+              },
+            },
+            {
+              name: "customJs",
+              label: "Page Custom JavaScript",
+              type: "code",
+              admin: {
+                language: "javascript",
+                description:
+                  "Custom JavaScript code executed specifically when viewing this page.",
+              },
+            },
+          ],
+        },
       ],
     },
     slugField(),
