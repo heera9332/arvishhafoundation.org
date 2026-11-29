@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { wordpressApi } from "@/lib/wordpress";
 import { CONTACT_PHONE } from "@/constants";
+import { getDonationPrefillFromSearch } from "@/lib/donation-prefill";
 import { cn } from "@/lib/utils";
 
 const contactSchema = z.object({
@@ -37,6 +38,7 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -48,6 +50,15 @@ export function ContactForm() {
       message: "",
     },
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefill = getDonationPrefillFromSearch(window.location.search);
+    if (!prefill) return;
+
+    setValue("subject", prefill.subject, { shouldDirty: true });
+    setValue("message", prefill.message, { shouldDirty: true });
+  }, [setValue]);
 
   const onSubmit = async (values: ContactFormData) => {
     setStatus("loading");

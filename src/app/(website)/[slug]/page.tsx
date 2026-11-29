@@ -91,6 +91,25 @@ export default async function DynamicSlugPage({ params }: PageProps) {
     { name: page.title, url: `/${slug}` },
   ]);
 
+  const layout = page.layout || [];
+  const blocks =
+    slug === "donate" && !layout.some((b) => b?.blockType === "donateTiers")
+      ? (() => {
+          const heroIndex = layout.findIndex((b) => b?.blockType === "hero");
+          const insertAt = heroIndex >= 0 ? heroIndex + 1 : 0;
+          const fallbackBlock = {
+            blockType: "donateTiers" as const,
+            heading: "Invest in Human Dignity & Empowered Communities",
+            id: "default-donate-tiers",
+          };
+          return [
+            ...layout.slice(0, insertAt),
+            fallbackBlock,
+            ...layout.slice(insertAt),
+          ];
+        })()
+      : layout;
+
   return (
     <>
       <script
@@ -109,7 +128,7 @@ export default async function DynamicSlugPage({ params }: PageProps) {
           idPrefix={`page-${slug}`}
         />
       )}
-      <RenderBlocks blocks={page.layout} />
+      <RenderBlocks blocks={blocks} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Loader2,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
 import type { Form } from "@/payload-types";
 import { LexicalRenderer, type LexicalNode } from "@/blocks/shared/LexicalRenderer";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { useDonationPrefill } from "@/lib/donation-prefill";
 import { cn } from "@/lib/utils";
 
 type FormField = NonNullable<NonNullable<Form["fields"]>[number]>;
@@ -118,7 +119,10 @@ function FormRenderer({
   formDoc: Form;
   className?: string;
 }) {
-  const [formData, setFormData] = useState<Record<string, unknown>>(() => {
+  const donationPrefill = useDonationPrefill();
+  const [prefillDismissed, setPrefillDismissed] = useState(false);
+
+  const defaultValues = useMemo(() => {
     const initial: Record<string, unknown> = {};
     formDoc.fields?.forEach((field) => {
       if (field.blockType === "message") return;
@@ -131,14 +135,60 @@ function FormRenderer({
       }
     });
     return initial;
-  });
+  }, [formDoc]);
+
+  const prefillValues = useMemo(() => {
+    if (!donationPrefill || prefillDismissed) return {};
+    const values: Record<string, unknown> = {};
+    formDoc.fields?.forEach((field) => {
+      if (field.blockType === "message") return;
+      const nameLower = (field.name || "").toLowerCase();
+      const labelLower =
+        ("label" in field && typeof field.label === "string"
+          ? field.label
+          : ""
+        ).toLowerCase();
+
+      if (
+        nameLower.includes("subject") ||
+        nameLower.includes("topic") ||
+        labelLower.includes("subject")
+      ) {
+        values[field.name] = donationPrefill.subject;
+      } else if (
+        field.blockType === "textarea" ||
+        nameLower.includes("message") ||
+        labelLower.includes("message")
+      ) {
+        values[field.name] = donationPrefill.message;
+      } else if (
+        donationPrefill.formattedAmount &&
+        (nameLower.includes("amount") || labelLower.includes("amount"))
+      ) {
+        values[field.name] =
+          field.blockType === "number"
+            ? Number(donationPrefill.rawAmount)
+            : donationPrefill.formattedAmount;
+      }
+    });
+    return values;
+  }, [donationPrefill, prefillDismissed, formDoc]);
+
+  const [userEdits, setUserEdits] = useState<Record<string, unknown>>({});
+  const formData = useMemo(
+    () => ({ ...defaultValues, ...prefillValues, ...userEdits }),
+    [defaultValues, prefillValues, userEdits]
+  );
+
+  const donationBanner =
+    donationPrefill && !prefillDismissed ? donationPrefill.summary : null;
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
 
   const handleChange = (name: string, value: unknown) => {
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setUserEdits((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -213,20 +263,8 @@ function FormRenderer({
       }
 
       setStatus("success");
-
-      // Reset form fields back to default values
-      const resetValues: Record<string, unknown> = {};
-      formDoc.fields?.forEach((f) => {
-        if (f.blockType === "message") return;
-        if ("defaultValue" in f && f.defaultValue !== undefined && f.defaultValue !== null) {
-          resetValues[f.name] = f.defaultValue;
-        } else if (f.blockType === "checkbox") {
-          resetValues[f.name] = false;
-        } else {
-          resetValues[f.name] = "";
-        }
-      });
-      setFormData(resetValues);
+      setPrefillDismissed(true);
+      setUserEdits({});
     } catch (err: unknown) {
       console.error("[DynamicForm] Submission error:", err);
       setStatus("error");
@@ -240,6 +278,22 @@ function FormRenderer({
 
   return (
     <div className={cn("w-full", className)}>
+      {donationBanner && status !== "success" && (
+        <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-start gap-3">
+          <HeartHandshake className="h-5 w-5 text-[#03452c] shrink-0 mt-0.5" />
+          <div className="text-xs sm:text-sm">
+            <p className="font-bold text-[#03452c]">
+              Donation Details Pre-filled
+            </p>
+            <p className="text-slate-700 mt-0.5">
+              Selected: <span className="font-semibold">{donationBanner}</span>.
+              Please enter your name, email, and phone number below to receive
+              verified transfer details.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Success Notification Box */}
       {status === "success" && (
         <div className="mb-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">

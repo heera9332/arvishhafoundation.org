@@ -129,7 +129,7 @@ export async function ContactPageComponent(
             </div>
 
             {/* Contact Form Card */}
-            <div className="lg:col-span-7">
+            <div id="contact-form" className="lg:col-span-7 scroll-mt-28">
               <ScrollReveal variant="fade-left" duration={700} delay={150}>
                 <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-lg">
                   <div className="mb-6">
