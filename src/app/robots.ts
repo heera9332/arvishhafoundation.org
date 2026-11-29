@@ -6,7 +6,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const seo = await getSEOSettings();
   const siteUrl = (seo.siteUrl || siteConfig.url).replace(/\/+$/, "");
 
-  const allow = seo.robots.index ? "/" : undefined;
+  const allow = seo.robots.index ? ["/", "/api/media/"] : undefined;
   const disallow = seo.robots.index
     ? ["/api/", "/maintenance", "/admin/"]
     : ["/"];

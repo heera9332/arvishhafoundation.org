@@ -56,7 +56,6 @@ export default async function RootLayout({
       return (
         <html lang="en" className={`${inter.variable} ${lora.variable} h-full`}>
           <head>
-            <link rel="icon" href={settings.faviconUrl || "/images/logo.png"} />
             <CustomCss css={settings.customCss} id="global-custom-css" />
           </head>
           <body className="min-h-full flex flex-col font-sans antialiased text-slate-900 bg-[#021b11]">
@@ -78,7 +77,6 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${lora.variable} h-full scroll-smooth`}>
       <head>
-        <link rel="icon" href={settings.faviconUrl || "/images/logo.png"} />
         <CustomCss css={settings.customCss} id="global-custom-css" />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased text-slate-900 bg-white selection:bg-[#03452c] selection:text-white">

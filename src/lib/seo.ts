@@ -52,7 +52,6 @@ export function constructMetadata({
 } = {}): Metadata {
   const currentSiteName = siteName || siteConfig.name;
   const currentTagline = tagline || siteConfig.slogan;
-  const currentFavicon = favicon || "/images/logo.png";
   const siteUrl = seoSettings?.siteUrl || siteConfig.url;
 
   // Format page title using titleTemplate when available
@@ -147,10 +146,15 @@ export function constructMetadata({
         ? { google: seoSettings.verification.google }
         : {}),
     },
-    icons: {
-      icon: currentFavicon,
-      apple: currentFavicon,
-    },
+    ...(favicon
+      ? {
+          icons: {
+            ...(favicon !== "/favicon.ico" ? { icon: favicon } : {}),
+            shortcut: "/favicon.ico",
+            apple: favicon,
+          },
+        }
+      : {}),
     ...(Object.keys(otherMeta).length > 0 ? { other: otherMeta } : {}),
   };
 }

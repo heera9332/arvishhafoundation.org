@@ -9,7 +9,7 @@ export const defaultSiteSettingsData: SiteSettingsData = {
   logo: null,
   logoUrl: "/images/logo.png",
   favicon: null,
-  faviconUrl: "/images/logo.png",
+  faviconUrl: "/favicon.ico",
   contactEmail: siteConfig.contact.email || "arvishhafoundation@gmail.com",
   phone: siteConfig.contact.phone || "+91 95894 11413",
   address: "Baloda Bazar, Chhattisgarh, India - 493332",
